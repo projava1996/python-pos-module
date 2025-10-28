@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payment_terminal_transaction_form" model="ir.ui.view">
+        <field name="name">payment.terminal.transaction.form</field>
+        <field name="model">payment.terminal.transaction</field>
+        <field name="arch" type="xml">
+            <form string="Payment Terminal Transaction">
+                <header>
+                    <field name="status" widget="badge"
+                           decoration-success="status == 'SUCCESS'"
+                           decoration-danger="status == 'FAILED'"
+                           decoration-warning="status == 'PENDING'"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="message_id"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="transaction_info">
+                            <field name="transaction_type" readonly="1"/>
+                            <field name="amount" readonly="1"/>
+                            <field name="currency" readonly="1"/>
+                            <field name="payment_method" readonly="1"/>
+                            <field name="pos_order_id" readonly="1"/>
+                            <field name="pos_payment_id" readonly="1"/>
+                        </group>
+                        <group name="terminal_info">
+                            <field name="terminal_id" readonly="1"/>
+                            <field name="merchant_id" readonly="1"/>
+                            <field name="terminal_transaction_id" readonly="1"/>
+                            <field name="processor_reference_id" readonly="1"/>
+                            <field name="original_message_id" invisible="transaction_type == 'SALE'"/>
+                            <field name="trace_number" readonly="1"/>
+                            <field name="batch_number" readonly="1"/>
+                            <field name="trans_status" readonly="1"/>
+                            <field name="response_code" readonly="1"/>
+                        </group>
+                    </group>
+                    <group name="amounts" invisible="transaction_type != 'SALE'">
+                        <group>
+                            <field name="base_amount" readonly="1"/>
+                            <field name="received_cash" invisible="payment_method != 'CASH'"/>
+                        </group>
+                        <group>
+                            <field name="change_due" invisible="payment_method != 'CASH'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Request Data">
+                            <field name="request_data" widget="ace" options="{'mode': 'python'}"/>
+                        </page>
+                        <page string="Response Data">
+                            <field name="response_data" widget="ace" options="{'mode': 'python'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_payment_terminal_transaction_tree" model="ir.ui.view">
+        <field name="name">payment.terminal.transaction.tree</field>
+        <field name="model">payment.terminal.transaction</field>
+        <field name="arch" type="xml">
+            <list string="Payment Terminal Transactions">
+                <field name="create_date"/>
+                <field name="message_id"/>
+                <field name="transaction_type"/>
+                <field name="amount"/>
+                <field name="currency"/>
+                <field name="payment_method"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'SUCCESS'"
+                       decoration-danger="status == 'FAILED'"
+                       decoration-warning="status == 'PENDING'"/>
+                <field name="pos_order_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_payment_terminal_transaction_search" model="ir.ui.view">
+        <field name="name">payment.terminal.transaction.search</field>
+        <field name="model">payment.terminal.transaction</field>
+        <field name="arch" type="xml">
+            <search string="Search Transactions">
+                <field name="message_id"/>
+                <field name="terminal_transaction_id"/>
+                <field name="pos_order_id"/>
+                <filter string="Success" name="success" domain="[('status', '=', 'SUCCESS')]"/>
+                <filter string="Failed" name="failed" domain="[('status', '=', 'FAILED')]"/>
+                <filter string="Pending" name="pending" domain="[('status', '=', 'PENDING')]"/>
+                <separator/>
+                <filter string="Sales" name="sales" domain="[('transaction_type', '=', 'SALE')]"/>
+                <filter string="Voids" name="voids" domain="[('transaction_type', '=', 'VOID')]"/>
+                <filter string="Refunds" name="refunds" domain="[('transaction_type', '=', 'REFUND')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
+                    <filter string="Transaction Type" name="group_type" context="{'group_by': 'transaction_type'}"/>
+                    <filter string="Payment Method" name="group_method" context="{'group_by': 'payment_method'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_payment_terminal_transaction" model="ir.actions.act_window">
+        <field name="name">Terminal Transactions</field>
+        <field name="res_model">payment.terminal.transaction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No terminal transactions yet!
+            </p>
+            <p>
+                Terminal transactions will appear here when payments are processed through the payment terminal.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_payment_terminal_transaction"
+              name="Terminal Transactions"
+              parent="point_of_sale.menu_point_root"
+              action="action_payment_terminal_transaction"
+              sequence="20"/>
+</odoo>

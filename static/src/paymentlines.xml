@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_flocash_terminal.PaymentScreenMethods" t-inherit="point_of_sale.PaymentScreenMethods" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('paymentmethods')]" position="after">
+            <t t-if="state.terminalsForSelectedMethod.length">
+
+                <div class="mb-2">
+                    <label for="terminalSelect" class="form-label fs-4 fw-bold">Select Terminal:</label>
+                    <select id="terminalSelect" t-model="state.selectedTerminal" class="form-select form-select-lg w-auto">
+                        <option value="">Select Terminal</option>
+                        <t t-foreach="state.terminalsForSelectedMethod" t-as="terminal" t-key="terminal.id">
+                            <option t-att-value="terminal.id">
+                                <t t-esc="terminal.name"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

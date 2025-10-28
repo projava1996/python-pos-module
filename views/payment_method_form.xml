@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_payment_method_view_form_inherit_pos_flowcash" model="ir.ui.view">
+        <field name="name">pos.payment.method.form.inherit.Flocash</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='use_payment_terminal']" position="after">
+                <field name="flocash_payment_terminal"/>
+            </xpath>
+            <xpath expr="//sheet/group" position="after">
+                <notebook>
+                    <page string="POS Terminals" invisible="not flocash_payment_terminal">
+                            <field name="terminal_ids" editable="bottom">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="pos_id"/>
+                                    <field name="site_code"/>
+                                    <field name="ip_address"/>
+                                    <field name="currency_id" options="{'no_create': True}" required="1"/>
+                                </list>
+                            </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>
